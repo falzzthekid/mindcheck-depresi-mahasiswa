@@ -369,7 +369,37 @@ CATEGORY_TRANSLATIONS = {
     },
     "Have you ever had suicidal thoughts ?": {"No": "Tidak", "Yes": "Ya"},
     "Family History of Mental Illness": {"No": "Tidak ada", "Yes": "Ada"},
-    "Degree": {"Class 12": "Kelas 12", "Others": "Lainnya"},
+}
+
+DEGREE_LABELS = {
+    "Class 12": "SMA / SMK Kelas 12 (Class 12)",
+    "B.Arch": "S1 Arsitektur (B.Arch)",
+    "B.Com": "S1 Perdagangan & Bisnis (B.Com)",
+    "B.Ed": "S1 Pendidikan (B.Ed)",
+    "B.Pharm": "S1 Farmasi (B.Pharm)",
+    "B.Tech": "S1 Teknologi / Rekayasa (B.Tech)",
+    "BA": "S1 Sastra / Humaniora (BA)",
+    "BBA": "S1 Administrasi Bisnis (BBA)",
+    "BCA": "S1 Aplikasi Komputer / SI (BCA)",
+    "BE": "S1 Teknik (BE)",
+    "BHM": "S1 Manajemen Perhotelan (BHM)",
+    "BSc": "S1 Sains / MIPA (BSc)",
+    "LLB": "S1 Hukum (LLB)",
+    "MBBS": "S1 / Profesi Kedokteran (MBBS)",
+    "M.Com": "S2 Perdagangan & Bisnis (M.Com)",
+    "M.Ed": "S2 Pendidikan (M.Ed)",
+    "M.Pharm": "S2 Farmasi (M.Pharm)",
+    "M.Tech": "S2 Teknologi / Rekayasa (M.Tech)",
+    "MA": "S2 Sastra / Humaniora (MA)",
+    "MBA": "S2 Administrasi Bisnis (MBA)",
+    "MCA": "S2 Aplikasi Komputer / SI (MCA)",
+    "MD": "S2 / Spesialis Kedokteran (MD)",
+    "ME": "S2 Teknik (ME)",
+    "MHM": "S2 Manajemen Perhotelan (MHM)",
+    "MSc": "S2 Sains / MIPA (MSc)",
+    "LLM": "S2 Hukum (LLM)",
+    "PhD": "S3 Doktor (PhD)",
+    "Others": "Lainnya (Others)",
 }
 
 WIDGET_KEYS = {
@@ -395,8 +425,10 @@ for column in feature_columns:
         st.error(f"Form belum memiliki rentang angka untuk kolom {column}.")
         st.stop()
     if column in categorical_values:
-        translations = CATEGORY_TRANSLATIONS.get(column, {})
-        if any(value not in translations and column != "Degree" for value in categorical_values[column]):
+        translations = (
+            DEGREE_LABELS if column == "Degree" else CATEGORY_TRANSLATIONS.get(column, {})
+        )
+        if any(value not in translations for value in categorical_values[column]):
             st.error(f"Terjemahan belum tersedia untuk pilihan kolom {column}.")
             st.stop()
 
@@ -434,19 +466,26 @@ with tab_prediksi:
                         )
                     else:
                         raw_options = categorical_values[column]
-                        translations = CATEGORY_TRANSLATIONS.get(column, {})
-                        display_options = [
-                            translations.get(value, value) for value in raw_options
-                        ]
-                        selected_display = st.selectbox(
-                            FIELD_LABELS[column],
-                            options=display_options,
-                            help=FIELD_HELP[column],
-                            key=widget_key,
-                        )
-                        input_values[column] = raw_options[
-                            display_options.index(selected_display)
-                        ]
+                        if column == "Degree":
+                            raw_options = [
+                                value for value in DEGREE_LABELS if value in raw_options
+                            ]
+                            input_values[column] = st.selectbox(
+                                FIELD_LABELS[column],
+                                options=raw_options,
+                                format_func=lambda x: DEGREE_LABELS.get(x, x),
+                                help=FIELD_HELP[column],
+                                key=widget_key,
+                            )
+                        else:
+                            translations = CATEGORY_TRANSLATIONS.get(column, {})
+                            input_values[column] = st.selectbox(
+                                FIELD_LABELS[column],
+                                options=raw_options,
+                                format_func=lambda x: translations.get(x, x),
+                                help=FIELD_HELP[column],
+                                key=widget_key,
+                            )
 
             submitted = st.form_submit_button(
                 "Analisis Risiko",
