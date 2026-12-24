@@ -468,10 +468,7 @@ with tab_prediksi:
         with st.container(key=result_key):
             st.subheader("Hasil analisis")
             if is_at_risk:
-                st.error(
-                    "Perkiraan sistem: **Berisiko Depresi**.",
-                    icon=":material/warning:",
-                )
+                st.error("Perkiraan sistem: **Berisiko Depresi**.")
                 st.write(
                     "Pertimbangkan untuk berbicara dengan orang yang kamu percaya, "
                     "konselor kampus, atau tenaga kesehatan mental. Kamu tidak harus "
@@ -483,10 +480,7 @@ with tab_prediksi:
                         "bahaya, segera hubungi orang tepercaya atau layanan darurat setempat."
                     )
             else:
-                st.success(
-                    "Perkiraan sistem: **Tidak Berisiko**.",
-                    icon=":material/check_circle:",
-                )
+                st.success("Perkiraan sistem: **Tidak Berisiko**.")
                 st.write(
                     "Tetap jaga waktu istirahat dan keseimbangan kegiatan. Jika kamu "
                     "merasa kesulitan, dukungan dari orang tepercaya atau tenaga "
