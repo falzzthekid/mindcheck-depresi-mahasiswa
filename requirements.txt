@@ -1,0 +1,11 @@
+pandas
+numpy
+scikit-learn==1.10.0
+xgboost==3.5.0
+imbalanced-learn
+matplotlib
+seaborn
+joblib==1.6.0
+streamlit>=1.57
+jupyter
+ipykernel

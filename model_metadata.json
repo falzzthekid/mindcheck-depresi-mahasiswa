@@ -1,0 +1,209 @@
+{
+  "model_name": "XGBoost",
+  "source_dataset": "Kaggle - Student Depression Dataset",
+  "clean_rows": 27840,
+  "columns_total": 13,
+  "feature_count": 12,
+  "target_column": "Depression",
+  "feature_columns": [
+    "Gender",
+    "Age",
+    "Academic Pressure",
+    "CGPA",
+    "Study Satisfaction",
+    "Sleep Duration",
+    "Dietary Habits",
+    "Degree",
+    "Have you ever had suicidal thoughts ?",
+    "Work/Study Hours",
+    "Financial Stress",
+    "Family History of Mental Illness"
+  ],
+  "numeric_columns": [
+    "Age",
+    "Academic Pressure",
+    "CGPA",
+    "Study Satisfaction",
+    "Work/Study Hours",
+    "Financial Stress"
+  ],
+  "ordinal_columns": [
+    "Sleep Duration",
+    "Dietary Habits"
+  ],
+  "nominal_columns": [
+    "Gender",
+    "Degree",
+    "Have you ever had suicidal thoughts ?",
+    "Family History of Mental Illness"
+  ],
+  "categorical_values": {
+    "Sleep Duration": [
+      "5-6 hours",
+      "7-8 hours",
+      "Less than 5 hours",
+      "More than 8 hours"
+    ],
+    "Dietary Habits": [
+      "Healthy",
+      "Moderate",
+      "Unhealthy"
+    ],
+    "Gender": [
+      "Female",
+      "Male"
+    ],
+    "Degree": [
+      "B.Arch",
+      "B.Com",
+      "B.Ed",
+      "B.Pharm",
+      "B.Tech",
+      "BA",
+      "BBA",
+      "BCA",
+      "BE",
+      "BHM",
+      "BSc",
+      "Class 12",
+      "LLB",
+      "LLM",
+      "M.Com",
+      "M.Ed",
+      "M.Pharm",
+      "M.Tech",
+      "MA",
+      "MBA",
+      "MBBS",
+      "MCA",
+      "MD",
+      "ME",
+      "MHM",
+      "MSc",
+      "Others",
+      "PhD"
+    ],
+    "Have you ever had suicidal thoughts ?": [
+      "No",
+      "Yes"
+    ],
+    "Family History of Mental Illness": [
+      "No",
+      "Yes"
+    ]
+  },
+  "threshold_optimal": 0.4,
+  "thresholds": {
+    "optimal": 0.4,
+    "min": 0.35,
+    "max": 0.65,
+    "step": 0.05,
+    "selection": "F1 tertinggi pada probabilitas OOF; seri diputuskan dengan Recall lalu Precision"
+  },
+  "metrics": {
+    "Accuracy": 0.8462643678160919,
+    "Precision": 0.8349135527049637,
+    "Recall": 0.9189686924493554,
+    "F1-Score": 0.874926943308007,
+    "ROC-AUC": 0.922288127260503
+  },
+  "model_comparison": [
+    {
+      "Model": "XGBoost",
+      "CV ROC-AUC": 0.92075897692638,
+      "Accuracy": 0.8451867816091954,
+      "Precision": 0.8578255675029869,
+      "Recall": 0.8815224063842848,
+      "F1-Score": 0.8695125643354527,
+      "ROC-AUC": 0.922288127260503
+    },
+    {
+      "Model": "Soft Voting",
+      "CV ROC-AUC": 0.9205749477901034,
+      "Accuracy": 0.8485991379310345,
+      "Precision": 0.8575658868818478,
+      "Recall": 0.8888888888888888,
+      "F1-Score": 0.8729464958553127,
+      "ROC-AUC": 0.9220743345052737
+    },
+    {
+      "Model": "Feedforward Neural Network (MLP)",
+      "CV ROC-AUC": 0.9190778627672852,
+      "Accuracy": 0.8464439655172413,
+      "Precision": 0.8553682342502218,
+      "Recall": 0.8876611418047882,
+      "F1-Score": 0.8712155445097153,
+      "ROC-AUC": 0.9209217935737273
+    },
+    {
+      "Model": "Random Forest",
+      "CV ROC-AUC": 0.9130645821391274,
+      "Accuracy": 0.8453663793103449,
+      "Precision": 0.8528113040918458,
+      "Recall": 0.8891958256599141,
+      "F1-Score": 0.8706235912847483,
+      "ROC-AUC": 0.9151020863728048
+    }
+  ],
+  "imbalance_comparison": [
+    {
+      "Strategi": "Tanpa SMOTE",
+      "Precision": 0.8516718826842495,
+      "Recall": 0.8789223829462033,
+      "F1-Score": 0.8650516682892734,
+      "ROC-AUC": 0.9124995287965316
+    },
+    {
+      "Strategi": "Dengan SMOTE",
+      "Precision": 0.8555980555086968,
+      "Recall": 0.870098951373906,
+      "F1-Score": 0.8627525144579377,
+      "ROC-AUC": 0.9126432821679478
+    }
+  ],
+  "imbalance_strategy": "Tanpa SMOTE",
+  "cv_roc_auc": {
+    "Random Forest": 0.9130645821391274,
+    "XGBoost": 0.92075897692638,
+    "Feedforward Neural Network (MLP)": 0.9190778627672852,
+    "Soft Voting": 0.9205749477901034
+  },
+  "best_parameters": {
+    "Random Forest": {
+      "classifier__n_estimators": 100,
+      "classifier__min_samples_leaf": 1,
+      "classifier__max_features": "sqrt",
+      "classifier__max_depth": 18
+    },
+    "XGBoost": {
+      "classifier__subsample": 0.8,
+      "classifier__reg_lambda": 1.0,
+      "classifier__n_estimators": 150,
+      "classifier__max_depth": 3,
+      "classifier__learning_rate": 0.1,
+      "classifier__colsample_bytree": 1.0
+    },
+    "Feedforward Neural Network (MLP)": {
+      "classifier__learning_rate_init": 0.003,
+      "classifier__alpha": 0.001
+    }
+  },
+  "anomaly_zero_counts": {
+    "Academic Pressure": 9,
+    "Study Satisfaction": 10,
+    "CGPA": 9
+  },
+  "dropped_others_rows": 30,
+  "degree_categories_count": 28,
+  "test_confusion_matrix": [
+    [
+      1718,
+      592
+    ],
+    [
+      264,
+      2994
+    ]
+  ],
+  "random_state": 42
+}

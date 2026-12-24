@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.env
+PERSIAPAN_PRESENTASI.md
+.streamlit/secrets.toml
+Student Depression Dataset.csv
